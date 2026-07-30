@@ -82,6 +82,12 @@ class Store:
 
         return self.vector_store.similarity_search(query, k=k)
 
+    def retreiver(self, k=3):
+        if not self.vector_store:
+            raise ValueError("vector_store not initialized")
+
+        return self.vector_store.as_retriever(search_type="similarity", k=k)
+
 # RagChain
 class RagChain:
     def __init__(self, vector_store: Store, retreival_chain = None):
@@ -108,7 +114,9 @@ class RagChain:
     def get_relevent_docs(self, query, k = 3):
         if not self.vector_store:
             raise ValueError("vector_store not initialized")
-        return self.vector_store.similarity_search(query, k=k)
+
+        retreiver = self.vector_store.retreiver()
+        return retreiver.invoke(query, k=k)
 
     def query(self, question):
         docs = self.get_relevent_docs(question)

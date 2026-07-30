@@ -8,3 +8,4 @@ faiss-cpu
 fastapi
 pydantic-settings
 python-dotenv
+httpx
