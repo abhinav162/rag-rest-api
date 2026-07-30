@@ -1,0 +1,10 @@
+pypdf
+langchain
+scikit-learn
+langchain_core
+langchain-openai
+langchain-text-splitters
+faiss-cpu
+fastapi
+pydantic-settings
+python-dotenv
